@@ -1,0 +1,15 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra_test
+[Deploy_Infra_test] $ /bin/sh -xe /tmp/jenkins8515279914437652239.sh
++ aws sts get-caller-identity
+{
+    "UserId": "AROAXYKDGV7GYOIM6HPIC:user4146132=SAMBA_NGANIE_Paule",
+    "Account": "533253763021",
+    "Arn": "arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule"
+}
++ aws ec2 describe-vpcs
+
+You must specify a region. You can also configure your region by running "aws configure".
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

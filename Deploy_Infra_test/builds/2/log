@@ -1,0 +1,34 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra_test
+[Deploy_Infra_test] $ /bin/sh -xe /tmp/jenkins14185602934484203611.sh
++ aws sts get-caller-identity
+{
+    "UserId": "AROAXYKDGV7GYOIM6HPIC:user4146132=SAMBA_NGANIE_Paule",
+    "Account": "533253763021",
+    "Arn": "arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule"
+}
++ aws ec2 describe-vpcs
+{
+    "Vpcs": [
+        {
+            "CidrBlock": "172.31.0.0/16",
+            "DhcpOptionsId": "dopt-01e98e22ba6d62b5e",
+            "State": "available",
+            "VpcId": "vpc-0b8a9e2b23284099c",
+            "OwnerId": "533253763021",
+            "InstanceTenancy": "default",
+            "CidrBlockAssociationSet": [
+                {
+                    "AssociationId": "vpc-cidr-assoc-09c448ccc17b051e0",
+                    "CidrBlock": "172.31.0.0/16",
+                    "CidrBlockState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "IsDefault": true
+        }
+    ]
+}
+Finished: SUCCESS

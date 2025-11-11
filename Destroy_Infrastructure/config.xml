@@ -1,0 +1,148 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <org.biouno.unochoice.ChoiceParameter plugin="uno-choice@2.8.8">
+          <name>SELECT_PROJECT</name>
+          <randomName>choice-parameter-39541221130733</randomName>
+          <visibleItemCount>1</visibleItemCount>
+          <script class="org.biouno.unochoice.model.GroovyScript">
+            <secureScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script>def projects = sh(script: &quot;&quot;&quot;
+aws ec2 describe-tags \
+--filters &apos;Name=key,Values=Name&apos; \
+--query &apos;Tags[].Value&apos; \
+--output text
+&quot;&quot;&quot;, returnStdout: true).trim().split()
+return projects</script>
+              <sandbox>true</sandbox>
+            </secureScript>
+            <secureFallbackScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script></script>
+              <sandbox>true</sandbox>
+            </secureFallbackScript>
+          </script>
+          <projectName>Destroy_Infrastructure</projectName>
+          <projectFullName>Destroy_Infrastructure</projectFullName>
+          <choiceType>PT_CHECKBOX</choiceType>
+          <filterable>false</filterable>
+          <filterLength>1</filterLength>
+        </org.biouno.unochoice.ChoiceParameter>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>#!/bin/bash
+
+PROJECT_NAME=&quot;$SELECT_PROJECT&quot;
+REGION=&quot;us-east-1&quot;
+
+echo &quot;Suppression de l&apos;infrastructure pour le projet : $PROJECT_NAME&quot;
+
+# Récupérer les ressources par tag Name
+VPC_ID=$(aws ec2 describe-vpcs --filters &quot;Name=tag:Name,Values=$PROJECT_NAME&quot; --query &apos;Vpcs[0].VpcId&apos; --output text)
+SUBNET_ID=$(aws ec2 describe-subnets --filters &quot;Name=vpc-id,Values=$VPC_ID&quot; --query &apos;Subnets[0].SubnetId&apos; --output text)
+IGW_ID=$(aws ec2 describe-internet-gateways --filters &quot;Name=attachment.vpc-id,Values=$VPC_ID&quot; --query &apos;InternetGateways[0].InternetGatewayId&apos; --output text)
+SG_ID=$(aws ec2 describe-security-groups --filters &quot;Name=vpc-id,Values=$VPC_ID&quot; --query &apos;SecurityGroups[?GroupName!=`default`].GroupId&apos; --output text)
+INSTANCE_IDS=$(aws ec2 describe-instances --filters &quot;Name=tag:Name,Values=$PROJECT_NAME&quot; --query &apos;Reservations[].Instances[].InstanceId&apos; --output text)
+
+echo &quot;Ressources trouvées :&quot;
+echo &quot;VPC: $VPC_ID&quot;
+echo &quot;Subnet: $SUBNET_ID&quot;
+echo &quot;IGW: $IGW_ID&quot;
+echo &quot;SG: $SG_ID&quot;
+echo &quot;Instances: $INSTANCE_IDS&quot;
+
+# Terminer les instances
+if [ &quot;$INSTANCE_IDS&quot; != &quot;None&quot; ]; then
+  echo &quot;Terminaison des instances : $INSTANCE_IDS&quot;
+  aws ec2 terminate-instances --instance-ids $INSTANCE_IDS
+  aws ec2 wait instance-terminated --instance-ids $INSTANCE_IDS
+fi
+
+# Supprimer les ressources
+if [ &quot;$IGW_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 detach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
+  aws ec2 delete-internet-gateway --internet-gateway-id $IGW_ID
+fi
+
+if [ &quot;$SG_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 delete-security-group --group-id $SG_ID
+fi
+
+if [ &quot;$SUBNET_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 delete-subnet --subnet-id $SUBNET_ID
+fi
+
+if [ &quot;$VPC_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 delete-vpc --vpc-id $VPC_ID
+fi
+
+echo &quot;Infrastructure &apos;$PROJECT_NAME&apos; supprimée avec succès.&quot;
+#!/bin/bash
+ 
+PROJECT_NAME=&quot;$SELECT_PROJECT&quot;
+REGION=&quot;us-east-1&quot;
+ 
+echo &quot;Suppression de l&apos;infrastructure pour le projet : $PROJECT_NAME&quot;
+ 
+# Récupérer les ressources par tag Name
+VPC_ID=$(aws ec2 describe-vpcs --filters &quot;Name=tag:Name,Values=$PROJECT_NAME&quot; --query &apos;Vpcs[0].VpcId&apos; --output text)
+SUBNET_ID=$(aws ec2 describe-subnets --filters &quot;Name=vpc-id,Values=$VPC_ID&quot; --query &apos;Subnets[0].SubnetId&apos; --output text)
+IGW_ID=$(aws ec2 describe-internet-gateways --filters &quot;Name=attachment.vpc-id,Values=$VPC_ID&quot; --query &apos;InternetGateways[0].InternetGatewayId&apos; --output text)
+SG_ID=$(aws ec2 describe-security-groups --filters &quot;Name=vpc-id,Values=$VPC_ID&quot; --query &apos;SecurityGroups[?GroupName!=`default`].GroupId&apos; --output text)
+INSTANCE_IDS=$(aws ec2 describe-instances --filters &quot;Name=tag:Name,Values=$PROJECT_NAME&quot; --query &apos;Reservations[].Instances[].InstanceId&apos; --output text)
+ 
+echo &quot;Ressources trouvées :&quot;
+echo &quot;VPC: $VPC_ID&quot;
+echo &quot;Subnet: $SUBNET_ID&quot;
+echo &quot;IGW: $IGW_ID&quot;
+echo &quot;SG: $SG_ID&quot;
+echo &quot;Instances: $INSTANCE_IDS&quot;
+ 
+# Terminer les instances
+if [ &quot;$INSTANCE_IDS&quot; != &quot;None&quot; ]; then
+  echo &quot;Terminaison des instances : $INSTANCE_IDS&quot;
+  aws ec2 terminate-instances --instance-ids $INSTANCE_IDS
+  aws ec2 wait instance-terminated --instance-ids $INSTANCE_IDS
+fi
+ 
+# Supprimer les ressources
+if [ &quot;$IGW_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 detach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
+  aws ec2 delete-internet-gateway --internet-gateway-id $IGW_ID
+fi
+ 
+if [ &quot;$SG_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 delete-security-group --group-id $SG_ID
+fi
+ 
+if [ &quot;$SUBNET_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 delete-subnet --subnet-id $SUBNET_ID
+fi
+ 
+if [ &quot;$VPC_ID&quot; != &quot;None&quot; ]; then
+  aws ec2 delete-vpc --vpc-id $VPC_ID
+fi
+ 
+echo &quot;Infrastructure &apos;$PROJECT_NAME&apos; supprimée avec succès.&quot;
+ 
+</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>

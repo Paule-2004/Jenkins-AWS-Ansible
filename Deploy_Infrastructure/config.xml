@@ -1,0 +1,177 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.StringParameterDefinition>
+          <name>PROJECT_NAME</name>
+          <description>Spécifier le nom du projet de déploiement AWS</description>
+          <defaultValue>Mon application</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <org.biouno.unochoice.ChoiceParameter plugin="uno-choice@2.8.8">
+          <name>SERVICE</name>
+          <description>Choix d&apos;un service: web ou db</description>
+          <randomName>choice-parameter-5112251309580</randomName>
+          <visibleItemCount>1</visibleItemCount>
+          <script class="org.biouno.unochoice.model.GroovyScript">
+            <secureScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script>return [&quot;web&quot;, &quot;db&quot;]
+</script>
+              <sandbox>true</sandbox>
+            </secureScript>
+            <secureFallbackScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script></script>
+              <sandbox>true</sandbox>
+            </secureFallbackScript>
+          </script>
+          <projectName>Deploy_Infrastructure</projectName>
+          <projectFullName>Deploy_Infrastructure</projectFullName>
+          <choiceType>PT_RADIO</choiceType>
+          <filterable>false</filterable>
+          <filterLength>1</filterLength>
+        </org.biouno.unochoice.ChoiceParameter>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>INSTANCE_TYPE</name>
+          <description>Choix d&apos;instance de type AWS</description>
+          <choices class="java.util.Arrays$ArrayList">
+            <a class="string-array">
+              <string>t2.micro</string>
+              <string>t2.small</string>
+              <string>t2.medium</string>
+            </a>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+        <org.biouno.unochoice.CascadeChoiceParameter plugin="uno-choice@2.8.8">
+          <name>WEB_ENGINE</name>
+          <randomName>choice-parameter-5112259528579</randomName>
+          <visibleItemCount>1</visibleItemCount>
+          <script class="org.biouno.unochoice.model.GroovyScript">
+            <secureScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script>if (SERVICE == &quot;web&quot;) {
+    return [&quot;apache&quot;, &quot;nginx&quot;]
+} else {
+    return [&quot;&quot;]
+}
+</script>
+              <sandbox>true</sandbox>
+            </secureScript>
+            <secureFallbackScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script></script>
+              <sandbox>false</sandbox>
+            </secureFallbackScript>
+          </script>
+          <projectName>Deploy_Infrastructure</projectName>
+          <projectFullName>Deploy_Infrastructure</projectFullName>
+          <parameters class="linked-hash-map"/>
+          <referencedParameters>SERVICE</referencedParameters>
+          <choiceType>PT_RADIO</choiceType>
+          <filterable>false</filterable>
+          <filterLength>1</filterLength>
+        </org.biouno.unochoice.CascadeChoiceParameter>
+        <org.biouno.unochoice.CascadeChoiceParameter plugin="uno-choice@2.8.8">
+          <name>DB_ENGINE</name>
+          <randomName>choice-parameter-5112277999637</randomName>
+          <visibleItemCount>1</visibleItemCount>
+          <script class="org.biouno.unochoice.model.GroovyScript">
+            <secureScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script>if (SERVICE == &quot;db&quot;) {
+    return [&quot;MySQL&quot;, &quot;PostgreSQL&quot;]
+} else {
+    return [&quot;&quot;]
+}</script>
+              <sandbox>true</sandbox>
+            </secureScript>
+            <secureFallbackScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script></script>
+              <sandbox>true</sandbox>
+            </secureFallbackScript>
+          </script>
+          <projectName>Deploy_Infrastructure</projectName>
+          <projectFullName>Deploy_Infrastructure</projectFullName>
+          <parameters class="linked-hash-map"/>
+          <referencedParameters>SERVICE</referencedParameters>
+          <choiceType>PT_RADIO</choiceType>
+          <filterable>false</filterable>
+          <filterLength>1</filterLength>
+        </org.biouno.unochoice.CascadeChoiceParameter>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>#!/bin/bash
+
+# Variables injectées par Jenkins
+PROJECT_NAME=$PROJECT_NAME
+INSTANCE_TYPE=$INSTANCE_TYPE
+SERVICE=$SERVICE
+WEB_ENGINE=$WEB_ENGINE
+DB_ENGINE=$DB_ENGINE
+REGION=&quot;us-east-1&quot;
+
+echo &quot;=== Paramètres reçus ===&quot;
+echo &quot;PROJECT_NAME=$PROJECT_NAME&quot;
+echo &quot;SERVICE=$SERVICE&quot;
+echo &quot;WEB_ENGINE=$WEB_ENGINE&quot;
+echo &quot;DB_ENGINE=$DB_ENGINE&quot;
+echo &quot;INSTANCE_TYPE=$INSTANCE_TYPE&quot;
+
+# Créer VPC
+VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 \
+  --tag-specifications &quot;ResourceType=vpc,Tags=[{ Key=Name,Value=$PROJECT_NAME }]&quot; \
+  --query &apos;Vpc.VpcId&apos; --output text)
+
+if [ -z &quot;$VPC_ID&quot; ]; then
+  echo &quot;Erreur : VPC non créé. Vérifiez vos permissions IAM.&quot;
+  exit 1
+fi
+
+# Subnet
+SUBNET_ID=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.1.0/24 \
+  --query &apos;Subnet.SubnetId&apos; --output text)
+
+# Internet Gateway
+IGW_ID=$(aws ec2 create-internet-gateway --query &apos;InternetGateway.InternetGatewayId&apos; --output text)
+aws ec2 attach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
+
+# Route Table
+RT_ID=$(aws ec2 create-route-table --vpc-id $VPC_ID --query &apos;RouteTable.RouteTableId&apos; --output text)
+aws ec2 create-route --route-table-id $RT_ID --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW_ID
+aws ec2 associate-route-table --route-table-id $RT_ID --subnet-id $SUBNET_ID
+
+# Security Group
+SG_ID=$(aws ec2 create-security-group --group-name &quot;${PROJECT_NAME}_SG&quot; \
+  --description &quot;SG for $PROJECT_NAME&quot; --vpc-id $VPC_ID --query &apos;GroupId&apos; --output text)
+
+aws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 22 --cidr 0.0.0.0/0
+aws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 80 --cidr 0.0.0.0/0
+
+# Lancer EC2
+INSTANCE_ID=$(aws ec2 run-instances --image-id ami-0bca81663eece5592 \
+  --count 1 --instance-type $INSTANCE_TYPE \
+  --security-group-ids $SG_ID --subnet-id $SUBNET_ID \
+  --associate-public-ip-address \
+  --tag-specifications &quot;ResourceType=instance,Tags=[{Key=Name,Value=$PROJECT_NAME}]&quot; \
+  --query &apos;Instances[0].InstanceId&apos; --output text)
+
+echo &quot;Instance ID: $INSTANCE_ID&quot;
+
+# Exécuter Ansible avec les variables
+ansible-playbook -i /etc/ansible/hosts /etc/ansible/playbooks/deploy_infra.yml --extra-vars &quot;service=$SERVICE web_engine=$WEB_ENGINE db_engine=$DB_ENGINE&quot;</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>

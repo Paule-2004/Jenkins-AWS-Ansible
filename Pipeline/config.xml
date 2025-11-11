@@ -1,0 +1,109 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<flow-definition plugin="workflow-job@1559.va_a_533730b_ea_d">
+  <actions>
+    <org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobAction plugin="pipeline-model-definition@2.2277.v00573e73ddf1"/>
+    <org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobPropertyTrackerAction plugin="pipeline-model-definition@2.2277.v00573e73ddf1">
+      <jobProperties/>
+      <triggers/>
+      <parameters>
+        <string>APP</string>
+        <string>DESCRIPTION</string>
+        <string>ENVIRONMENT</string>
+        <string>VERSION</string>
+        <string>FILE_NAME</string>
+        <string>TOOLS</string>
+      </parameters>
+      <options/>
+    </org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobPropertyTrackerAction>
+  </actions>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>ENVIRONMENT</name>
+          <description>Choix de l’environnement</description>
+          <choices>
+            <string>dev</string>
+            <string>test</string>
+            <string>prod</string>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>TOOLS</name>
+          <description>Type d’outil</description>
+          <choices>
+            <string>web</string>
+            <string>db</string>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>APP</name>
+          <description>Application</description>
+          <defaultValue>Apache</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>VERSION</name>
+          <description>Version</description>
+          <defaultValue>1.0</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>FILE_NAME</name>
+          <description>Nom du fichier généré</description>
+          <defaultValue>config.txt</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.TextParameterDefinition>
+          <name>DESCRIPTION</name>
+          <description>Description libre</description>
+          <defaultValue>Configuration automatique</defaultValue>
+          <trim>false</trim>
+        </hudson.model.TextParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@4218.vff679a_5c0f3a_">
+    <script>pipeline {
+    agent any
+    parameters {
+        choice(name: &apos;ENVIRONMENT&apos;, choices: [&apos;dev&apos;, &apos;test&apos;, &apos;prod&apos;], description: &apos;Choix de l’environnement&apos;)
+        choice(name: &apos;TOOLS&apos;, choices: [&apos;web&apos;, &apos;db&apos;], description: &apos;Type d’outil&apos;)
+        string(name: &apos;APP&apos;, defaultValue: &apos;Apache&apos;, description: &apos;Application&apos;)
+        string(name: &apos;VERSION&apos;, defaultValue: &apos;1.0&apos;, description: &apos;Version&apos;)
+        string(name: &apos;FILE_NAME&apos;, defaultValue: &apos;config.txt&apos;, description: &apos;Nom du fichier généré&apos;)
+        text(name: &apos;DESCRIPTION&apos;, defaultValue: &apos;Configuration automatique&apos;, description: &apos;Description libre&apos;)
+    }
+    stages {
+        stage(&apos;Génération du fichier&apos;) {
+            steps {
+                script {
+                    echo &quot;Création du fichier ${params.FILE_NAME}&quot;
+                    def contenu = &quot;&quot;&quot;# Fichier de configuration
+ENVIRONMENT=${params.ENVIRONMENT}
+TOOLS=${params.TOOLS}
+APP=${params.APP}
+VERSION=${params.VERSION}
+DESCRIPTION=${params.DESCRIPTION}
+DATE=${new Date().format(&quot;yyyy-MM-dd HH:mm:ss&quot;)}
+&quot;&quot;&quot;
+                    writeFile file: params.FILE_NAME, text: contenu
+                    echo &quot;Fichier généré avec succès.&quot;
+                }
+            }
+        }
+        stage(&apos;Archivage&apos;) {
+            steps {
+                archiveArtifacts artifacts: params.FILE_NAME, onlyIfSuccessful: true
+                echo &quot;Fichier archivé avec succès.&quot;
+            }
+        }
+    }
+}</script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>

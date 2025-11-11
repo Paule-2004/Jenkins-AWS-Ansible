@@ -1,0 +1,100 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>WEB_SERVER</name>
+          <description>Choix du serveur web </description>
+          <choices class="java.util.Arrays$ArrayList">
+            <a class="string-array">
+              <string>apache</string>
+              <string>nginx</string>
+            </a>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+        <org.biouno.unochoice.ChoiceParameter plugin="uno-choice@2.8.8">
+          <name>TARGET_HOSTS</name>
+          <randomName>choice-parameter-13898330149702</randomName>
+          <visibleItemCount>1</visibleItemCount>
+          <script class="org.biouno.unochoice.model.GroovyScript">
+            <secureScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script>def inventoryPath = &quot;/var/lib/jenkins/workspace/Deploy_ServerWeb/ansible/hosts&quot;
+def lines = new File(inventoryPath).readLines()
+def hosts = []
+def inWebGroup = false
+lines.each { l -&gt;
+  l = l.trim()
+  if (l ==~ /^\[webservers\]/) { inWebGroup = true; return }
+  if (l.startsWith(&quot;[&quot;) &amp;&amp; l !=~ /^\[webservers\]/) { inWebGroup = false; return }
+  if (inWebGroup &amp;&amp; l &amp;&amp; !l.startsWith(&quot;#&quot;)) {
+    def item = l.split(/\s+/)[0]
+    hosts &lt;&lt; item
+  }
+}
+hosts &lt;&lt; &quot;all&quot; // ajouter l&apos;option &apos;all&apos;
+return hosts
+</script>
+              <sandbox>true</sandbox>
+            </secureScript>
+            <secureFallbackScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script></script>
+              <sandbox>true</sandbox>
+            </secureFallbackScript>
+          </script>
+          <projectName>Deploy_ServerWeb</projectName>
+          <projectFullName>Deploy_ServerWeb</projectFullName>
+          <choiceType>PT_RADIO</choiceType>
+          <filterable>false</filterable>
+          <filterLength>1</filterLength>
+        </org.biouno.unochoice.ChoiceParameter>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>#!/bin/bash
+set -euo pipefail
+
+# workspace assumed to contain ansible directory with playbooks and hosts
+ANSIBLE_DIR=&quot;$WORKSPACE/ansible&quot;
+
+# garder la variable WEB_SERVER (paramètre Jenkins) et TARGET_HOSTS
+echo &quot;WEB_SERVER=${WEB_SERVER}&quot;
+echo &quot;TARGET_HOSTS=${TARGET_HOSTS}&quot;
+
+# activation de l&apos;environnement si besoin
+# export PATH=$HOME/.local/bin:$PATH
+
+cd &quot;$ANSIBLE_DIR&quot;
+
+# Afficher l&apos;inventaire
+cat hosts
+
+# Exécuter le playbook de déploiement
+ansible-playbook deploy_web.yml \
+  -e &quot;web_server=${WEB_SERVER}&quot; \
+  -e &quot;target_hosts=${TARGET_HOSTS}&quot; \
+  -i hosts -v
+
+# Après déploiement, lancer la vérification
+ansible-playbook verify_web.yml \
+  -e &quot;web_server=${WEB_SERVER}&quot; \
+  -e &quot;target_hosts=${TARGET_HOSTS}&quot; \
+  -i hosts -v</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>

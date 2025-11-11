@@ -1,0 +1,11 @@
+Démarré par le projet amont "[8mha:////4ILqxnXqb1r2X5FwjWQ/j4PK9gjUA67lub8sfVEpw6kbAAAAoB+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLgAz+EgZR/az8JH331LzUosSS1HigprTMdH0AkgqDp8oAAAA=[0mGenerate_config" de numéro de build [8mha:////4IQkI99SbUZTkb4xVpudLRbKKIuByQYa4qNFSuc1f7bjAAAAoh+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLgAymEgZx/az8JH331LzUosSS1HigprTMdH1DEwB8LeYRzAAAAA==[0m14
+Causé à l'origine par :
+ Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Archive_config
+[Archive_config] $ /bin/bash /tmp/jenkins17923779323460915770.sh
+=== Début de l’archivage du fichier ===
+Téléchargement du fichier depuis Generate_Config...
+Fichier archivé : /var/lib/jenkins/workspace/Archive_config/.tar.gz
+=== Archivage terminé ===
+Finished: SUCCESS

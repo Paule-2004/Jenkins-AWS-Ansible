@@ -1,0 +1,74 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins5661443481146014303.sh
+
+An error occurred (InternetGatewayLimitExceeded) when calling the CreateInternetGateway operation: The maximum number of internet gateways has been reached.
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --internet-gateway-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --gateway-id: expected one argument
+
+{
+    "AssociationId": "rtbassoc-03a74989ace320f6f",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-013764a7559b28073",
+            "GroupId": "sg-0adc4715943b7ca20",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-00096335507379011",
+            "GroupId": "sg-0adc4715943b7ca20",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --key-name: expected one argument
+
+Instance ID: 
+Finished: SUCCESS

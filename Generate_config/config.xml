@@ -1,0 +1,157 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>ENVIRONMENT</name>
+          <description>Paramètre du choix des environnements pour le travail: dev ou test ou prod</description>
+          <choices class="java.util.Arrays$ArrayList">
+            <a class="string-array">
+              <string>dev</string>
+              <string>test</string>
+              <string>prod</string>
+            </a>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>TOOLS</name>
+          <description>Paramètre du choix de type d&apos;outil qui va être utiliser: web ou db</description>
+          <choices class="java.util.Arrays$ArrayList">
+            <a class="string-array">
+              <string>web</string>
+              <string>db</string>
+            </a>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+        <org.biouno.unochoice.CascadeChoiceParameter plugin="uno-choice@2.8.8">
+          <name>APP</name>
+          <randomName>choice-parameter-13085626365744</randomName>
+          <visibleItemCount>1</visibleItemCount>
+          <script class="org.biouno.unochoice.model.GroovyScript">
+            <secureScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script>def outils = TOOLS
+
+if (outils == &apos;web&apos;) {
+    return [&apos;Apache&apos;, &apos;Nginx&apos;, &apos;Tomcat&apos;]
+} else if (outils == &apos;db&apos;) {
+    return [&apos;MySQL&apos;, &apos;PostgreSQL&apos;, &apos;MongoDB&apos;]
+} else {
+    return [&apos;Il faut choisir obligatoirement un outils&apos;]
+}</script>
+              <sandbox>true</sandbox>
+            </secureScript>
+            <secureFallbackScript plugin="script-security@1385.v7d2d9ec4d909">
+              <script></script>
+              <sandbox>false</sandbox>
+            </secureFallbackScript>
+          </script>
+          <projectName>Generate_config</projectName>
+          <projectFullName>Generate_config</projectFullName>
+          <parameters class="linked-hash-map"/>
+          <referencedParameters>TOOLS</referencedParameters>
+          <choiceType>PT_RADIO</choiceType>
+          <filterable>false</filterable>
+          <filterLength>1</filterLength>
+        </org.biouno.unochoice.CascadeChoiceParameter>
+        <hudson.model.StringParameterDefinition>
+          <name>VERSION</name>
+          <description>La version de l&apos;application qui sera choisit en fonction de l&apos;outil choisit</description>
+          <defaultValue>1.0</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.TextParameterDefinition>
+          <name>FILE_NAME</name>
+          <description>Nom du fichier de configuration à générer</description>
+          <defaultValue>config.txt</defaultValue>
+          <trim>false</trim>
+        </hudson.model.TextParameterDefinition>
+        <hudson.model.TextParameterDefinition>
+          <name>DESCRIPTION</name>
+          <defaultValue>Fichier de config qui sera généré automatiquement</defaultValue>
+          <trim>false</trim>
+        </hudson.model.TextParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>#!/bin/bash
+echo &quot;=== Début de la génération du fichier de configuration ===&quot;
+
+echo &quot;Environnement sélectionné : ${ENVIRONMENT}&quot;
+echo &quot;Type d’outil : ${TOOLS}&quot;
+echo &quot;Application : ${APP}&quot;
+echo &quot;Version : ${VERSION}&quot;
+echo &quot;Nom du fichier : ${FILE_NAME}&quot;
+echo &quot;Description : ${DESCRIPTION}&quot;
+
+# Validation basique de la cohérence entre TOOLS et APP
+if [ &quot;${TOOLS}&quot; = &quot;web&quot; ]; then
+  liste_app=&quot;Apache Nginx Tomcat&quot;
+elif [ &quot;${TOOLS}&quot; = &quot;db&quot; ]; then
+  liste_app=&quot;MySQL PostgreSQL MongoDB&quot;
+else
+  echo &quot;ERREUR : type d’outil inconnu (${TOOLS})&quot;
+  exit 1
+fi
+
+ok=false
+for app in $liste_app; do
+  if [ &quot;$app&quot; = &quot;${APP}&quot; ]; then ok=true; fi
+done
+
+if [ &quot;$ok&quot; != true ]; then
+  echo &quot;ERREUR : l’application ${APP} n’est pas valide pour l’outil ${TOOLS}&quot;
+  exit 1
+fi
+
+# Génération du fichier
+cat &gt; &quot;${FILE_NAME}&quot; &lt;&lt;EOF
+# Fichier de configuration généré automatiquement
+ENVIRONMENT=${ENVIRONMENT}
+TOOLS=${TOOLS}
+APP=${APP}
+VERSION=${VERSION}
+DESCRIPTION=${DESCRIPTION}
+DATE=$(date +&quot;%Y-%m-%d %H:%M:%S&quot;)
+EOF
+
+echo &quot;Le fichier ${FILE_NAME} a été créé avec succès dans le répertoire de travail.&quot;
+echo &quot;=== Fin de la génération ===&quot;
+</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers>
+    <hudson.tasks.ArtifactArchiver>
+      <artifacts>*.txt</artifacts>
+      <allowEmptyArchive>false</allowEmptyArchive>
+      <onlyIfSuccessful>false</onlyIfSuccessful>
+      <fingerprint>false</fingerprint>
+      <defaultExcludes>true</defaultExcludes>
+      <caseSensitive>true</caseSensitive>
+      <followSymlinks>false</followSymlinks>
+    </hudson.tasks.ArtifactArchiver>
+    <hudson.tasks.BuildTrigger>
+      <childProjects>Archive_config</childProjects>
+      <threshold>
+        <name>SUCCESS</name>
+        <ordinal>0</ordinal>
+        <color>BLUE</color>
+        <completeBuild>true</completeBuild>
+      </threshold>
+    </hudson.tasks.BuildTrigger>
+  </publishers>
+  <buildWrappers/>
+</project>

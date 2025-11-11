@@ -1,0 +1,87 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins3596498014727163375.sh
+=== Paramètres reçus ===
+PROJECT_NAME=Mon application
+SERVICE=web
+WEB_ENGINE=apache
+DB_ENGINE=
+INSTANCE_TYPE=t2.micro
+{
+    "Return": true
+}
+{
+    "AssociationId": "rtbassoc-0ec0f5356abbba080",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-05c96bac27d031168",
+            "GroupId": "sg-05d317b2e96c9f9cf",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0d1386105b9763ce5",
+            "GroupId": "sg-05d317b2e96c9f9cf",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+Instance ID: i-0027de9895c6ee262
+
+PLAY [Déploiement des services sur les instances AWS] **************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [100.26.214.151]
+
+TASK [Mettre à jour les paquets] ***********************************************
+ok: [100.26.214.151]
+
+TASK [Installer Apache] ********************************************************
+changed: [100.26.214.151]
+
+TASK [Démarrer et activer Apache] **********************************************
+ok: [100.26.214.151]
+
+TASK [Installer Nginx] *********************************************************
+skipping: [100.26.214.151]
+
+TASK [Démarrer et activer Nginx] ***********************************************
+skipping: [100.26.214.151]
+
+TASK [Installer MySQL] *********************************************************
+skipping: [100.26.214.151]
+
+TASK [Démarrer et activer MySQL] ***********************************************
+skipping: [100.26.214.151]
+
+TASK [Installer PostgreSQL] ****************************************************
+skipping: [100.26.214.151]
+
+TASK [Démarrer et activer PostgreSQL] ******************************************
+skipping: [100.26.214.151]
+
+PLAY RECAP *********************************************************************
+100.26.214.151             : ok=4    changed=1    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+
+Finished: SUCCESS

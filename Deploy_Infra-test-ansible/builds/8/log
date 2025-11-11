@@ -1,0 +1,21 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra-test-ansible
+[Deploy_Infra-test-ansible] $ /bin/sh -xe /tmp/jenkins10216946749169321711.sh
++ ansible-playbook -i /etc/ansible/hosts /etc/ansible/playbooks/deploy_infra.yml --extra-vars SERVICE= WEB_ENGINE= DB_ENGINE=
+
+PLAY [web] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [54.209.139.26]
+
+TASK [Installer le service web] ************************************************
+skipping: [54.209.139.26]
+
+TASK [Installer la base de données] ********************************************
+skipping: [54.209.139.26]
+
+PLAY RECAP *********************************************************************
+54.209.139.26              : ok=1    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+Finished: SUCCESS

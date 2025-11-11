@@ -1,0 +1,46 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins8676733157423554222.sh
+{
+    "Return": true
+}
+{
+    "AssociationId": "rtbassoc-0aba8d6881f51b4cf",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0cf3027a9227c2d6d",
+            "GroupId": "sg-049f81c12f67b855f",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-09d64389a52352663",
+            "GroupId": "sg-049f81c12f67b855f",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+Instance ID: i-07f99846272860064
+Lancement d'un nouveau build de [8mha:////4KckxQCQK2oB+zu1XbLBStuy0NTlto3lOia3aHgNjyzbAAAAqx+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLgAzJEgZ5/az8JH2X1IKc/Mp4z7y0okTdktTiEt3EvOLMpJxUfQAqYqCa1AAAAA==[0mDeploy_Infra-test-ansible
+Finished: SUCCESS

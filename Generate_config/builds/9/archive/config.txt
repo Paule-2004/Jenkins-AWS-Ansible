@@ -1,0 +1,7 @@
+# Fichier de configuration généré automatiquement
+ENVIRONMENT=dev
+TOOLS=db
+APP=MongoDB
+VERSION=1.0
+DESCRIPTION=Fichier de config qui sera généré automatiquement
+DATE=2025-11-04 16:18:36

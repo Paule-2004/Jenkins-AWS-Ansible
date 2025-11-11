@@ -1,0 +1,47 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins4297216204988217389.sh
+{
+    "Return": true
+}
+{
+    "AssociationId": "rtbassoc-04a2a5ede22563cdc",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-01247b11dbf0bcc49",
+            "GroupId": "sg-0daa28a31118ece33",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-079bacb7ba3f06ba1",
+            "GroupId": "sg-0daa28a31118ece33",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+
+An error occurred (InvalidAMIID.Malformed) when calling the RunInstances operation: Invalid id: "=ami-0bca81663eece5592" (expecting "ami-...")
+Instance ID: 
+Finished: SUCCESS

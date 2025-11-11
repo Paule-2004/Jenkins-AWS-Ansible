@@ -1,0 +1,45 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins17573890008969275395.sh
+{
+    "Return": true
+}
+{
+    "AssociationId": "rtbassoc-0c7a895355d191eb2",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0c2c507cd10f477cb",
+            "GroupId": "sg-0d516f262f43115a8",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0cb833bcd2bfe510d",
+            "GroupId": "sg-0d516f262f43115a8",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+Instance ID: i-0fa4804348c97225b
+Finished: SUCCESS

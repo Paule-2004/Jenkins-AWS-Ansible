@@ -1,0 +1,16 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra-test-ansible
+[Deploy_Infra-test-ansible] $ /bin/sh -xe /tmp/jenkins8040282872987647735.sh
++ ansible-playbook -i /etc/ansible/hosts /etc/ansible/playbooks/deploy_infra.yml --extra-vars SERVICE= WEB_ENGINE= DB_ENGINE=
+
+PLAY [web] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+fatal: [54.209.139.26]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: Host key verification failed.", "unreachable": true}
+
+PLAY RECAP *********************************************************************
+54.209.139.26              : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

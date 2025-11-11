@@ -1,0 +1,19 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra-test-ansible
+[Deploy_Infra-test-ansible] $ /bin/sh -xe /tmp/jenkins9253804193685481622.sh
++ ansible-playbook -i /etc/ansible/hosts /etc/ansible/playbooks/deploy_infra.yml --extra-vars SERVICE= WEB_ENGINE= DB_ENGINE=
+
+PLAY [Déployer les services sur EC2] *******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [54.209.139.26]
+
+TASK [Installer Apache] ********************************************************
+fatal: [54.209.139.26]: FAILED! => {"msg": "The conditional check 'web_engine == \"apache\"' failed. The error was: error while evaluating conditional (web_engine == \"apache\"): 'web_engine' is undefined. 'web_engine' is undefined\n\nThe error appears to be in '/etc/ansible/playbooks/deploy_infra.yml': line 5, column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n  tasks:\n    - name: Installer Apache\n      ^ here\n"}
+
+PLAY RECAP *********************************************************************
+54.209.139.26              : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

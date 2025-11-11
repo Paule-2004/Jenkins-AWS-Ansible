@@ -1,0 +1,14 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Generate_config
+[Generate_config] $ /bin/bash /tmp/jenkins9642410897215535729.sh
+=== Début de la génération du fichier de configuration ===
+Environnement sélectionné : test
+Type d’outil : web
+Application : 
+Version : 1.0
+Nom du fichier : config.txt
+Description : Fichier de config qui sera généré automatiquement
+ERREUR : l’application  n’est pas valide pour l’outil web
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

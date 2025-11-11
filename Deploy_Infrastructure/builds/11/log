@@ -1,0 +1,100 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins7658225968874640941.sh
+
+An error occurred (UnauthorizedOperation) when calling the CreateVpc operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateVpc on resource: arn:aws:ec2:us-east-1:533253763021:vpc/* with an explicit deny in an identity-based policy. Encoded authorization failure message: ETkmaFJ3Fq5176xUaaqP4Myj7hDxlPpCg96nDUSNhnr6x3YxXzXMAyAwy4JRC4Lj-OQyJkW9DRq8dpT6azOxX9SSX2fj89Diw1o9Exag2Ezb70QU1DOwUsaynwqRM2L-WCKzj7aOVtvL6VhtDwefRPgwqTOChM_JTY9MzQv34TTcbhTepBn3_56KquA1sLu1wrqSKVBjaC4UiDNf6aepb3WeOjB5VXkQ5KwMFuN6qoVZBYb1lLOHpyHc2C3gEvcS1-Kh8nyMFSGCT7OLA7m_rgUaXK56kZvbSsbYgXIjNzuVgCzj3vVeLD0T_2dJzbbkm54FcVvTiJVxsHlu4yr6NMIjEky7eoCLlLj645Ac-3kBMLjqfFqtjPD2oldLrbd6fvIXiMhjC133TXahop_elcgi_AeM9c0eT58pOoihmEG-TgwO7csrA1X2T9GT4oTjiAqs_8-iRPYbDlWSDrjcWuj0v12C0j1vYaipRUjWj14t4QmxL2s_Oyd6DCsG8HzL9_efv41iBuyMWcsIDtQv_pVl3ryAnezECQ6zusW459yadicAQpQg8KPBZvXxP9VYZqu_A4KPMKChedmgfNdPg-d7ihSWyGxIgeyUn6N99ELXo-witiMwS5Q3d-B1xVsx0qKSG8SXjCdyFfAbmXG4AexXHo5wqZ6otR9U4h6CqRw
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+An error occurred (UnauthorizedOperation) when calling the CreateInternetGateway operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateInternetGateway on resource: arn:aws:ec2:us-east-1:533253763021:internet-gateway/* with an explicit deny in an identity-based policy. Encoded authorization failure message: qnrPvOpvtNHabz8cJrQtb05AFyCZrI71LfMz37sYycPQr-abcxVOGRJGdm9RNUu4rMi7JtWn99PhHf8xVNktZuaboVjsEIIXrrYZuMVkoJSgj-UUXuqGZe8FHyauWkIgMZABOYGqSiYzB4kyyax8xAk6tzpAyiYBIaXt9TvDLWJMr0agnoBXaAGuvEVTZUVqtkZ9CzCd5I63LsF8zkYV0ck9FVv5vJg_4qI7NKaXj_9SD3HpQuNHDhtp_Se0E46ha01KBIScODKem5vdzFkA8ID-KJfNqTD4UiqHkta-gZeCP7BIrK4FbYcoGSqMZLAtGR9gIeNJB2-L8YOyLEcn5dIlhioFuZe0KxZna0tSLQi8iTK0yHUk7MJ_iYjW82IG7kj3cSktssp9RI3TwK-GXVuSiZ2UWbYWZYs_bL05i-bFTvHAG8zO1Em-YyOMXWY0E4kxOeTbVqbL2lUmc9ctvZRz7aK4jYQskwyRSPVsGTei9ZaxIoFq4rmwfLDJT-VAbw7FgmorncJESHGlzh7Ev_eKH41WBIMnQDBVF9WgRGwLWzOQi8csHI7a11b7vCjpLhZUvQUqOf4LsG7Mi7--sT0YIQARik0t0EOUryo2_bkzRW91icXIWHjyeFCgIW5HC6sl8hLslQedxuWBIgb_Uj3vPBVYaf454hV6-Ug--Wk0IkBcEQ74JV7CJQYX2A
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --internet-gateway-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --subnet-id: expected one argument
+
+Instance ID: 
+Finished: SUCCESS

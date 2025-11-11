@@ -1,0 +1,132 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins2390931383920105853.sh
+
+An error occurred (UnauthorizedOperation) when calling the CreateVpc operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateVpc on resource: arn:aws:ec2:us-east-1:533253763021:vpc/* with an explicit deny in an identity-based policy. Encoded authorization failure message: aMlI-9LQ8XODn7EKqHFbnPeEFgScYCNGcG-VkLGH1o3lR7mJR8kmKkFGGoVXdOoQ2DyyVMKuJEjRnknetuBJOj1zjCcqPxFqiCtWFJGXD0j1OeVbY7NdK2WNFyIWEr4dnuIQbrkyv0LiOEaXGjgykRVFuemEBnkJcsXHd7sEaFxCLW3xodfguB1MrRr6XvFtsgXxwu2RdQ9uws1rRtgGs0yNjvM-OFdqssseW-eJUb99IA1zTKpb8olxAP2FqsbACFBneuJSQuS4zPWtHssosxIp0fQDnCyMKR48GIq7etnddjS61wS_f3Ua2NPcpFR9Rn8FYq5CuWcNcqJaAdwzkiK24BUjHbllqo0PHvbqxh7jNrrLfRP_ZY-lOu2lhPXKhPi4pGS8ohZXgAv_xlICs8__fPPV4swFTDM7wzLA5up3nM6QF8apl5gHmL6gGfZRvSB3KUFvdACfNbIHPzstaFxpavo7r_K8AcP6tYftO5aFoNl8nJs0e08xflx4ssF1Q54hXW6jJ-sLTylb_-0my6T1hAswaqHkZ-lbCJMH_YAYKzTd_Uyr-Sko1xuy0WZTRcf8MEO4SwYNy9N6O-M_ez8vhavaLmButLzBKOUQvjiLigec64aXiALTM9fACw9sHfGSVLxBaNTRxcBg2nac9CpxzyC6BdeyV2qNpiI3LSU
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+An error occurred (UnauthorizedOperation) when calling the CreateInternetGateway operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateInternetGateway on resource: arn:aws:ec2:us-east-1:533253763021:internet-gateway/* with an explicit deny in an identity-based policy. Encoded authorization failure message: EWjZwrohu2hzxnA8KnJWwDaRS89cbE1Pa2FbHOmjNORG9mSsp8ZlUkemh85WrjcAr-YCc5xn5LaMZS_lg77oF7Mz10AmbkBf6WHqwePII3cKPOVHGOs1l8XVk20WmGoRYT6yGL-2P9_bsTodjXKBQiT6WQEWSFv1bRrh-gfJ_pA1sQy92OS9Xe1Tk0vNsjBO3GHW-k2jWGgiG5XDCVgo7ir7uvpith1Y0m1ssfpgwghSzfvuIAkvN0uKYxGmmPqOZjvS7dip2GrGWrvkTBZl4ugC4yizrAa8sTNKpyKOSQIbretEGADkDHv4rjzUaQvqUYchxJUtq_vkJPjC7JuOB9fH5K7GShCY-jAGKQz9el0VFdDDIOPsHdbX9apUngJcxKgpZJW97pq2UkGUG9vjhvEMHAK0Oh4ILg__SJsGjX-VracAb4I_6RsQtYCeFfHoO14AGbIKfEEzdjtGXqnj-8cmzx10pYSuBurHd4FPTPWfget4KJ3_xZmKURGce5ksKTenfc8-bSJPfbXC52MrVuG4P0f5Z4FQ1Hlwrfff0sVLbXI9Nc0pioOpRyDV10sP67nUga1WP_fQ4VlD7h0RetT9kKZznHGy-5BfIMWczIPXb58YKaPsoNdsybDkzTvA33mHs_Go8JQNnVWd5dlhwq2Isw8WjL6IsWJvjJ-SYm8VkaLtaTS6sOkRZocpCQ
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --internet-gateway-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --subnet-id: expected one argument
+
+Instance ID: 
+[Deploy_Infrastructure] $ ansible-playbook /etc/ansible/playbooks/deploy_infra.yml -i /etc/ansible/hosts -f 5
+
+PLAY [Déploiement des services sur les instances AWS] **************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [54.209.139.26]
+
+TASK [Mettre à jour les paquets] ***********************************************
+ok: [54.209.139.26]
+
+TASK [Afficher le service choisi] **********************************************
+fatal: [54.209.139.26]: FAILED! => {"msg": "The task includes an option with an undefined variable. The error was: 'web_engine' is undefined. 'web_engine' is undefined\n\nThe error appears to be in '/etc/ansible/playbooks/deploy_infra.yml': line 11, column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n\n    - name: Afficher le service choisi\n      ^ here\n"}
+
+PLAY RECAP *********************************************************************
+54.209.139.26              : ok=2    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+FATAL: command execution failed
+hudson.AbortException: Ansible playbook execution failed
+	at PluginClassLoader for ansible//org.jenkinsci.plugins.ansible.AnsiblePlaybookBuilder.perform(AnsiblePlaybookBuilder.java:328)
+	at PluginClassLoader for ansible//org.jenkinsci.plugins.ansible.AnsiblePlaybookBuilder.perform(AnsiblePlaybookBuilder.java:276)
+	at jenkins.tasks.SimpleBuildStep.perform(SimpleBuildStep.java:123)
+	at hudson.tasks.BuildStepCompatibilityLayer.perform(BuildStepCompatibilityLayer.java:80)
+	at hudson.tasks.BuildStepMonitor$1.perform(BuildStepMonitor.java:20)
+	at hudson.model.AbstractBuild$AbstractBuildExecution.perform(AbstractBuild.java:818)
+	at hudson.model.Build$BuildExecution.build(Build.java:199)
+	at hudson.model.Build$BuildExecution.doRun(Build.java:164)
+	at hudson.model.AbstractBuild$AbstractBuildExecution.run(AbstractBuild.java:527)
+	at hudson.model.Run.execute(Run.java:1860)
+	at hudson.model.FreeStyleBuild.run(FreeStyleBuild.java:44)
+	at hudson.model.ResourceController.execute(ResourceController.java:101)
+	at hudson.model.Executor.run(Executor.java:460)
+ERROR: Ansible playbook execution failed
+Finished: FAILURE

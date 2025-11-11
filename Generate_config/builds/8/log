@@ -1,0 +1,16 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Generate_config
+[Generate_config] $ /bin/bash /tmp/jenkins14614929093555457046.sh
+=== Début de la génération du fichier de configuration ===
+Environnement sélectionné : dev
+Type d’outil : web
+Application : Tomcat
+Version : 1.0
+Nom du fichier : vivi.txt
+Description : Fichier de config qui sera généré automatiquement
+Le fichier vivi.txt a été créé avec succès dans le répertoire de travail.
+=== Fin de la génération ===
+Archiving artifacts
+Lancement d'un nouveau build de [8mha:////4HxnJtQKBeZpB93iGIlSCSYZYAGml4PJuoH1cnS4V23sAAAAnx+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLgAy+EgYR/az8JH3HouSMzLLUeKCetMx0fQAQK6HnyQAAAA==[0mArchive_config
+Finished: SUCCESS

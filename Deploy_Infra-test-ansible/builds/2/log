@@ -1,0 +1,13 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra-test-ansible
+[Deploy_Infra-test-ansible] $ /bin/sh -xe /tmp/jenkins16337904409055894433.sh
++ ansible-playbook /etc/ansible/playbooks/deploy_infra.yml -i /etc/ansible/hosts --extra-vars SERVICE= WEB_ENGINE= DB_ENGINE=
+[WARNING]: Could not match supplied host pattern, ignoring: web
+
+PLAY [web] *********************************************************************
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+
+Finished: SUCCESS

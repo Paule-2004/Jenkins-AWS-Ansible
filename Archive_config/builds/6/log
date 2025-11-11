@@ -1,0 +1,13 @@
+Démarré par le projet amont "[8mha:////4ILqxnXqb1r2X5FwjWQ/j4PK9gjUA67lub8sfVEpw6kbAAAAoB+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLgAz+EgZR/az8JH331LzUosSS1HigprTMdH0AkgqDp8oAAAA=[0mGenerate_config" de numéro de build [8mha:////4GhQWIuPIFhGMvb7io55hXffdhkTXvgAuOeN3W1Qnl35AAAAoB+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLQIwSBjH9rPwkfffUvNSixJLUeKCmtMx0fUsA19+zj8sAAAA=[0m9
+Causé à l'origine par :
+ Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Archive_config
+[Archive_config] $ /bin/bash /tmp/jenkins4745972845710163196.sh
+=== Début de l’archivage du fichier ===
+Téléchargement du fichier depuis Generate_Config...
+curl: Remote file name has no length!
+curl: (23) Failed writing received data to disk/application
+ERREUR : impossible de récupérer le fichier 
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

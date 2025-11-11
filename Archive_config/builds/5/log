@@ -1,0 +1,12 @@
+Démarré par le projet amont "[8mha:////4ILqxnXqb1r2X5FwjWQ/j4PK9gjUA67lub8sfVEpw6kbAAAAoB+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLgAz+EgZR/az8JH331LzUosSS1HigprTMdH0AkgqDp8oAAAA=[0mGenerate_config" de numéro de build [8mha:////4GzyG6Jo0Z5RRmITtpQOyLHIKp8YWnxP5GWLoa8JOaV2AAAAoB+LCAAAAAAAAP9b85aBtbiIQTGjNKU4P08vOT+vOD8nVc83PyU1x6OyILUoJzMv2y+/JJUBAhiZGBgqihhk0NSjKDWzXb3RdlLBUSYGJk8GtpzUvPSSDB8G5tKinBIGIZ+sxLJE/ZzEvHT94JKizLx0a6BxUmjGOUNodHsLQIwSBjH9rPwkfffUvNSixJLUeKCmtMx0fQsAQe+0+MsAAAA=[0m8
+Causé à l'origine par :
+ Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Archive_config
+[Archive_config] $ /bin/bash /tmp/jenkins13846621902343971980.sh
+=== Début de l’archivage du fichier ===
+Téléchargement du fichier depuis Generate_Config...
+/tmp/jenkins13846621902343971980.sh: ligne 9: curl : commande introuvable
+ERREUR : impossible de récupérer le fichier 
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

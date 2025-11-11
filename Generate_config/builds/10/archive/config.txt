@@ -1,0 +1,7 @@
+# Fichier de configuration généré automatiquement
+ENVIRONMENT=dev
+TOOLS=web
+APP=Tomcat
+VERSION=1.0
+DESCRIPTION=Fichier de config qui sera généré automatiquement
+DATE=2025-11-04 17:11:42

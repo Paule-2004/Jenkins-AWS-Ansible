@@ -1,0 +1,8 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_ServerWeb
+[Deploy_ServerWeb] $ /bin/bash /tmp/jenkins11461601209042391268.sh
+WEB_SERVER=apache
+/tmp/jenkins11461601209042391268.sh: ligne 9: TARGET_HOSTS : variable sans liaison
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

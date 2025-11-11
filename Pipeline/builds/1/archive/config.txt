@@ -1,0 +1,7 @@
+# Fichier de configuration
+ENVIRONMENT=dev
+TOOLS=web
+APP=Apache
+VERSION=1.0
+DESCRIPTION=Configuration automatique
+DATE=2025-11-04 17:36:19

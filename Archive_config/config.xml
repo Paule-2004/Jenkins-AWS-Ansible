@@ -1,0 +1,38 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>#!/bin/bash
+echo &quot;=== Début de l’archivage du fichier ===&quot;
+
+# Récupérer le fichier depuis le build précédent
+echo &quot;Téléchargement du fichier depuis Generate_Config...&quot;
+mkdir -p archive
+
+# Copier l’artefact du job amont dans le workspace actuel
+cp /var/lib/jenkins/workspace/Generate_config/config.txt archive
+
+#mv &quot;${FILE_NAME}&quot; archive/
+#cd archive
+tar -czf &quot;archive.tar.gz&quot; &quot;archive&quot;
+
+echo &quot;Fichier archivé : $(pwd)/${FILE_NAME}.tar.gz&quot;
+echo &quot;=== Archivage terminé ===&quot;
+</command>
+      <configuredLocalRules/>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>

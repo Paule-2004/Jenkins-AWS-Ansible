@@ -1,0 +1,70 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins9361958168435570251.sh
+=== Paramètres reçus ===
+PROJECT_NAME=Mon application
+SERVICE=web
+WEB_ENGINE=apache
+DB_ENGINE=
+INSTANCE_TYPE=t2.micro
+{
+    "Return": true
+}
+{
+    "AssociationId": "rtbassoc-02f8db420f4a5f9d1",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-06906b45c5987ced9",
+            "GroupId": "sg-05afe021a5936ad97",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0ad108c5f5c7515a8",
+            "GroupId": "sg-05afe021a5936ad97",
+            "GroupOwnerId": "533253763021",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "0.0.0.0/0"
+        }
+    ]
+}
+Instance ID: i-0f66290040bce4fea
+
+PLAY [Déploiement des services sur les instances AWS] **************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [100.26.214.151]
+
+TASK [Mettre à jour les paquets] ***********************************************
+ok: [100.26.214.151]
+
+TASK [Installer Apache] ********************************************************
+changed: [100.26.214.151]
+
+TASK [Démarrer et activer Apache] **********************************************
+fatal: [100.26.214.151]: FAILED! => {"changed": false, "msg": "Unable to start service apache2: Job for apache2.service failed because the control process exited with error code.\nSee \"systemctl status apache2.service\" and \"journalctl -xeu apache2.service\" for details.\n"}
+
+PLAY RECAP *********************************************************************
+100.26.214.151             : ok=3    changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

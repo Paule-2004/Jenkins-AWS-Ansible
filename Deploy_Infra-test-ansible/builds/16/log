@@ -1,0 +1,42 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra-test-ansible
+[Deploy_Infra-test-ansible] $ /bin/sh -xe /tmp/jenkins3697075790361986851.sh
++ ansible-playbook -i /etc/ansible/hosts /etc/ansible/playbooks/deploy_infra.yml --extra-vars web_engine= db_engine=
+
+PLAY [Déploiement des services sur les instances AWS] **************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [100.26.214.151]
+
+TASK [Mettre à jour les paquets] ***********************************************
+ok: [100.26.214.151]
+
+TASK [Installer Apache] ********************************************************
+skipping: [100.26.214.151]
+
+TASK [Démarrer et activer Apache] **********************************************
+skipping: [100.26.214.151]
+
+TASK [Installer Nginx] *********************************************************
+skipping: [100.26.214.151]
+
+TASK [Démarrer et activer Nginx] ***********************************************
+skipping: [100.26.214.151]
+
+TASK [Installer MySQL] *********************************************************
+skipping: [100.26.214.151]
+
+TASK [Démarrer et activer MySQL] ***********************************************
+skipping: [100.26.214.151]
+
+TASK [Installer PostgreSQL] ****************************************************
+skipping: [100.26.214.151]
+
+TASK [Démarrer et activer PostgreSQL] ******************************************
+skipping: [100.26.214.151]
+
+PLAY RECAP *********************************************************************
+100.26.214.151             : ok=2    changed=0    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+
+Finished: SUCCESS

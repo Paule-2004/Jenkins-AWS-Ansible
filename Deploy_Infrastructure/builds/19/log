@@ -1,0 +1,84 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins3952925109191650516.sh
+
+An error occurred (UnauthorizedOperation) when calling the CreateSubnet operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateSubnet on resource: arn:aws:ec2:us-east-1:533253763021:vpc/vpc-0f2f2c6b87f482612 with an explicit deny in an identity-based policy. Encoded authorization failure message: jg5z9xzvV4Gc3uWDfuKF3lrgUVZjwdduTVWIxzCawvijnkzVHMTJA6ad3BaOfnqIpjdcf9bLQVohA3_9_11tbUKFA5aF2-qC1MRmtIXdDTZ-iu3WxAxFIAa5x3VVd-0KXaQ3c7tXL9qYyVy2Srurds6EYxKKgB0Ey5FJTvamLWvQV1dWa72YV9seII12TKMdVxpN_zk050j_sccNhm04v-4OMTYl9739jcscMv8iPhXcrC-QLLNYPlkCj2hlHoFzEj0XShXuQZ8N-g7MN4lgnBrh_xXSopK4TyamNhU4pnWpxTi4l9IlJJzGW3rZHcAtZGfSRNmnL-Kk4_kLpKCJS5QTb7cGk4LFHBCok_pmoLlPTvV2OkDLd0KsauDTHHzAOgwYfyLzm8j7h4H0yVuoniKiRg0zZB-ePjnwgKeC1fr5mTK5FFCmNbQtkb3afgnW2Yp0mMVnMoi69mNs30YaMm4BHr1CvGRYDlRIEZtWlQzPi2gsHikUKacKW61JX23P9FsJQnkMhWv7hJqw2R-nSla5-0Iweix_J1ccvRpHYnK8aWufNi8BetnXG5NTTMNRsJhAGo7pG3nB6eteGLNW8ZNVGR09qM4c4c8DR1GGH7_n7ZbLah2eexQrJprgO_8IoElLxggM8pTUZnUyesjBoWWCCCcA7TT0q_TOSRSzNm2XQVMwTVkZZeVA7YN3KRTBnrO5kOLKC0-03EFoXOlSJkFY6OHy2IQJRvgdHIbbLuomog2OmOKOHDSnflM
+
+An error occurred (UnauthorizedOperation) when calling the CreateInternetGateway operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateInternetGateway on resource: arn:aws:ec2:us-east-1:533253763021:internet-gateway/* with an explicit deny in an identity-based policy. Encoded authorization failure message: o5OUPJDaRlO3NKmBnBs1my6Ru-nHK7eDrXK76W71b1i5yrLZiJrGFz_naXebhTCDzPw_vbP_M1c0C6Ty5Op34JjMXBs4RqHV6BIsU6OQF6jFFW6Th2DSsPGgQ_imiW8rW3QXWrRXcCrwFjgmyVU8x9h3Vfz9fRLfCd3ejDSNd5jxF1k548-ZdJzi__ao3QSQC0Hh9EjlhPhAgp0VNbL86XbPT1lgjAGgwOBGg6vlGvijep9aDTDVlujLiENUWVTzC7cYVso9m5MNM_co_7rLx9pThXDhRUfXpKUEkfqeizvSysbEnhGpk7GvjVm1uj2PQpaob_EOlKj7gleyA69ILzm_m4uKZFRz-O6DVeQ8E7IywL7pd8Ftl3eYRBDbccV31u_3ZCTZDpm2ZplSVuwn3XjFhQ-QqeQdFxo45ElI7879svcObrVIk2bBVrsgBF4ix28aTcMxCD_yX4bhZ4yCc7bTpVqxeFn_dsaRMihgbVwwK000beHzTKsS__QV7g1sKcz_S2Ook0KtmqhXGbUIGhPn52LRSj4thRxR5fC3axArALr8Y-BOQrNlWO1mel41MTbshbKFC8bsiiA4TSFijJEUoCf_21w3Kgw2BgWdfIXjrceMyfswcxNoyFK8lNTNLGrUhsT4-Wyg7rJbttfzACR6FjcZ807P8QS1TdF0kcQDukQNx9u0StlUqukx
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --internet-gateway-id: expected one argument
+
+
+An error occurred (UnauthorizedOperation) when calling the CreateRouteTable operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateRouteTable on resource: arn:aws:ec2:us-east-1:533253763021:vpc/vpc-0f2f2c6b87f482612 with an explicit deny in an identity-based policy. Encoded authorization failure message: -tBquqHO0_fak8XKZniX8SftM5xMZxCets51kBeoXEz3_45TvGakDU0pj-af2CorbMdceMANYus7vqrtQabCMlGWObZ8uW9IbiHFEcWO1laJtm4TW3ZPiMRtUbvlnffxzWGpuIQu8KNjZBCpOkdKpEVtEcKrVuVmkifEMdqEmcPPdbh4RE0zIA5iIZEjRQsXI_JA2r3t0LD7aaHvmJWLVvh7nG7xGIYfkx__1493xGQRRSVUq8iYlI3bCY4Kn3uTXZgmp7r3wZcMLpZNxfwHWKBuf-2Dzik-Ay1w7GMtJ4gPcxUKrOap_doA1HOSGEfxovuXWZcoPQnbGnTaF7BYub6wgwSX0BNH57ZtSyAJJBzR1ZRnZ92sQDVu89OFXzODOsTyDLs5q3cV_bWZdkn7AIWOHYauYpXvl48UGun7OdM4rAr98Xu5ao6KDhImfyFOIlv3j0ee5TvpENklzHwbEtHvK8Y8VnjK6tz2_ww935CqvRGTL8u3OUXEyVPH129yiqJ8Ar-vm-hcQUtNyF4UgpPlTknpBGnCgBTmZmZdy8gNipcj2S6FSL-IQhI-QKZ0NYwvvtO_S39ndpz-agf-GH14nM_ekLXPONq4SuWmVRJxByFTnUlXvwe9Ps1_iefYl2LVtPLPI0qM1IDtBtpVOVCpPP-jEAzVda4h4XsGDsHJkdR5snrNWWwIdXk8bJRrAREHHQh1exIhSYJfYDVXKCqVhRZUfBm4WD-hk5C10V6cDGhD68LcBXdwcnPOQ3k
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+An error occurred (UnauthorizedOperation) when calling the CreateSecurityGroup operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateSecurityGroup on resource: arn:aws:ec2:us-east-1:533253763021:vpc/vpc-0f2f2c6b87f482612 with an explicit deny in an identity-based policy. Encoded authorization failure message: S_8U2Utf5eUMhGnygAZYoPmsTYYe5-9tdtC4LTzEz_6Ai2lzhKRa2W6fSvPeeytNOSm3ai0VqYzZYX7Kiy1-DqlM5EHpatP3CRIFerukXLeJ8EABPVU7F4QbX3xVU8yZJFgd-GII4eJGD_TCt5Ih6PZ2XnEgVshiILtc5G5BhDFxFJhrU_HJdOZSNcFRiuffGtd5ALKT-kX_abamDxmqewDlT7Xj-Q5iXW876HWtwqhFg7UlIpSndKY5NnMB6eXUKIqZd5b_-U74mGAocwv-nXgVCs-5gKHEXpPTZY4MkS-IBXCbj_pEWf0KFsN6Qw867BG7zOtRQcifa4NW0IgKJTTgG3IZC-QQh4REeDjKGA9MR-Tt-UZSDbxmXJeZLLIc75RLw6mH-4czsh7YMup12RnDNlVp9CTNYTqJchR0z1PSEbM5QX-a6mjETIvBNYjzxrtWkp3_Uh-o09q4utTeCOE_WfHV1ECnfvA3X3AN-qDJdNjN2lluA9alMyKibPU6c8-ijgTNLk0NFn6VgRX_IW3jHutyrm2PvboF58i8jMeW-foT64se-e28wJkYFkLlDQvtE1BPTXFq5uiVHYo7EEUNvzqkr6RexhkjIqEjc0c1nxkzt495BTv3rjZuhm5f83n4RF2Hg8cMVp1L5TSreBCl4o0HGUZLexrQBSNqsedJUqG4YvK4WF9_X2BtxBR2RvslGG-HizIuetP2uRJD4D9TIwayz0tEhaxzagyvZoEUIoIklp8DxZ5ak52oks13
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --subnet-id: expected one argument
+
+Instance ID: 
+
+PLAY [Déploiement des services sur les instances AWS] **************************
+
+TASK [Gathering Facts] *********************************************************
+fatal: [54.209.139.26]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 54.209.139.26 port 22: Connection timed out", "unreachable": true}
+
+PLAY RECAP *********************************************************************
+54.209.139.26              : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

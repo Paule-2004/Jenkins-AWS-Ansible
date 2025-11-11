@@ -1,0 +1,10 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infra-test-ansible
+[Deploy_Infra-test-ansible] $ /bin/sh -xe /tmp/jenkins13924018615516645139.sh
++ export ANSIBLE_HOST_KEY_CHECKING=False
++ ssh -o StrictHostKeyChecking=no admin@54.209.139.26 exit
+Failed to add the host to the list of known hosts (/var/lib/jenkins/.ssh/known_hosts).
+admin@54.209.139.26: Permission denied (publickey).
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

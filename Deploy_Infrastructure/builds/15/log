@@ -1,0 +1,116 @@
+Démarré par l'utilisateur unknown or anonymous
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail /var/lib/jenkins/workspace/Deploy_Infrastructure
+[Deploy_Infrastructure] $ /bin/bash /tmp/jenkins9766934620920253978.sh
+
+An error occurred (UnauthorizedOperation) when calling the CreateVpc operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateVpc on resource: arn:aws:ec2:us-east-1:533253763021:vpc/* with an explicit deny in an identity-based policy. Encoded authorization failure message: 29r-egBR9_jh0JmNzxxi4pjE1WRNKIquCg4v7oaY60z1_OWQ5KboRJBfx5aNPTLuX6q7RNiKBf9Ov7dk00LvHbacEpThImy1qaLLrhw1g5GaLbFntt2nFqx6Md94QGP-V2fe-xLGHgOoOePNrZKDyQrzRxXXGKwH6lsdQiiUWs3IOFgU4bKErL3Udi3XUmwyFStgrpHfuKpJfFDmn4xEFgOSXxKPsyfenD6oReU6_SZzA0CkA4QSmOHHBaG0QAxB2cM-ZX_1ukZy_qB5qbjGpJzrMB2Cb0pNx8XKNVDyQvKZmW2YGwc6R3wIjYHIZYLXkDyy1Z06jTHufnZTdtFsVDXAJix5oIHdmqGF0OpFEwKrYtopYUQBrxIrUpqFlR5EizQp4ti_feXc--5BZm_wRg3vCt3oCbxcw6CL6-IUEFdsMLYdm2UZIdd5kTk82XqXUOIaIxxPkVdbQ_yJYd_XT4Xz3adv0swL2w8nJyJwZ9P8cdrLy4LwHexWkHKfcchnDRv8VT3rQ5wBNRaySGAIPF-ycP5sjD9nQ1nSex7RK5ziuGMCFScbhJ64gNKLQFGEbtlUDrWbcZRLZeX57bQvUQN-1VF9urLF99joCWldrXJ4-NubhPaLQ9v8j42ZjXLqRQ1Q-LXaum3YMZ7404KBN4s69IrnYIPzERU5v191RsA
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+An error occurred (UnauthorizedOperation) when calling the CreateInternetGateway operation: You are not authorized to perform this operation. User: arn:aws:sts::533253763021:assumed-role/voclabs/user4146132=SAMBA_NGANIE_Paule is not authorized to perform: ec2:CreateInternetGateway on resource: arn:aws:ec2:us-east-1:533253763021:internet-gateway/* with an explicit deny in an identity-based policy. Encoded authorization failure message: vKJKsh8y5P6der_ul5TpgwsJFl3d0CVEDEYJanLSdnrxOZnt5BnmoXadjeGRR3tSIe9VE0TQcX5OWljXRhRC5ZGWWNnje6K7J8_ef9d048dQ2P9XBw-IriHbHwf4pKwzdGhkVJjgr2nFqpzGri_6XNUuxmgaNTGZ7mQJiykGJf78Rmr1cZwEixl-xm0pr5jWGY0h2Sy7ShKEjNQQcRMM9Bp1QWv5fuAKpQU3I2F5Dc_FNzKZn9ucgo_SJHqt4vIXO5CqXgjQwIwIwF7_UlOPYIlYYcgFcLKWjxMA_Gx3hu0hTzW4BdCRiyaJ7qQg1K29h3eve8JYdjn06_0YrwDetNHfdap6VZQWLrEZiDgp-f00_RT135iraAPELhuErM5mc69UDdaFZJWCZWFUOjh4PhhoJyFxn83PUVvlL_1iaVj0wBJdyfD9cQ7uh4nOeWOiqCRR76oHR--WsyS4IyEixtOc1Gr3MLRzpmWeDvZhAdhqi5DUhCBbc0xKLMr9UMnE08slI7xYVnQFfMPrJt9c5xeSxmdlwKfyi8Bd1EMDoYsJ0BWg7W78NCHu1EmnyAdVl_u50kz8zg4a2Dhvzhno_HZIbnlY1NFZgcRd3vlvCRvbecGf-MjPcWUSxEI1UchXxFof4mm0Npn4n2nkZfF4P8cL5FVmDOY2YD7NvQ8OSMEQTF74jzOyHNCu5Mwj
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --internet-gateway-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --route-table-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --vpc-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --group-id: expected one argument
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: error: argument --subnet-id: expected one argument
+
+Instance ID: 
+
+PLAY [Déploiement des services sur les instances AWS] **************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [54.209.139.26]
+
+TASK [Mettre à jour les paquets] ***********************************************
+ok: [54.209.139.26]
+
+TASK [Afficher le service choisi] **********************************************
+fatal: [54.209.139.26]: FAILED! => {"msg": "The task includes an option with an undefined variable. The error was: 'web_engine' is undefined. 'web_engine' is undefined\n\nThe error appears to be in '/etc/ansible/playbooks/deploy_infra.yml': line 11, column 7, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n\n    - name: Afficher le service choisi\n      ^ here\n"}
+
+PLAY RECAP *********************************************************************
+54.209.139.26              : ok=2    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+Build step 'Exécuter un script shell' marked build as failure
+Finished: FAILURE

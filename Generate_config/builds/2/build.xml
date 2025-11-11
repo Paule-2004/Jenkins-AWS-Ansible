@@ -1,0 +1,74 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<build>
+  <actions>
+    <hudson.model.ParametersAction>
+      <safeParameters class="sorted-set"/>
+      <parameters>
+        <hudson.model.StringParameterValue>
+          <name>ENVIRONMENT</name>
+          <description>Paramètre du choix des environnements pour le travail: dev ou test ou prod</description>
+          <value>dev</value>
+        </hudson.model.StringParameterValue>
+        <hudson.model.StringParameterValue>
+          <name>TOOLS</name>
+          <description>Paramètre du choix de type d&apos;outil qui va être utiliser: web ou db</description>
+          <value>db</value>
+        </hudson.model.StringParameterValue>
+        <hudson.model.StringParameterValue>
+          <name>APP</name>
+          <value></value>
+        </hudson.model.StringParameterValue>
+        <hudson.model.StringParameterValue>
+          <name>VERSION</name>
+          <description>La version de l&apos;application qui sera choisit en fonction de l&apos;outil choisit</description>
+          <value>1.0</value>
+        </hudson.model.StringParameterValue>
+        <hudson.model.TextParameterValue>
+          <name>FILE_NAME</name>
+          <description>Nom du fichier de configuration à générer</description>
+          <value>config.txt</value>
+        </hudson.model.TextParameterValue>
+        <hudson.model.TextParameterValue>
+          <name>DESCRIPTION</name>
+          <value>Fichier de config qui sera généré automatiquement</value>
+        </hudson.model.TextParameterValue>
+      </parameters>
+      <parameterDefinitionNames>
+        <string>ENVIRONMENT</string>
+        <string>TOOLS</string>
+        <string>APP</string>
+        <string>VERSION</string>
+        <string>FILE_NAME</string>
+        <string>DESCRIPTION</string>
+      </parameterDefinitionNames>
+    </hudson.model.ParametersAction>
+    <hudson.model.CauseAction>
+      <causeBag class="linked-hash-map">
+        <entry>
+          <hudson.model.Cause_-UserIdCause/>
+          <int>1</int>
+        </entry>
+      </causeBag>
+    </hudson.model.CauseAction>
+    <jenkins.metrics.impl.TimeInQueueAction plugin="metrics@4.2.37-489.vb_6db_69b_ce753">
+      <queuingDurationMillis>151</queuingDurationMillis>
+      <blockedDurationMillis>0</blockedDurationMillis>
+      <buildableDurationMillis>82</buildableDurationMillis>
+      <waitingDurationMillis>17</waitingDurationMillis>
+    </jenkins.metrics.impl.TimeInQueueAction>
+  </actions>
+  <queueId>2</queueId>
+  <timestamp>1762267563613</timestamp>
+  <startTime>1762267563696</startTime>
+  <result>FAILURE</result>
+  <duration>654</duration>
+  <charset>UTF-8</charset>
+  <keepLog>false</keepLog>
+  <builtOn></builtOn>
+  <workspace>/var/lib/jenkins/workspace/Generate_config</workspace>
+  <hudsonVersion>2.528.1</hudsonVersion>
+  <scm class="hudson.scm.NullChangeLogParser"/>
+  <culprits class="java.util.Collections$UnmodifiableSet">
+    <c class="sorted-set"/>
+  </culprits>
+</build>
